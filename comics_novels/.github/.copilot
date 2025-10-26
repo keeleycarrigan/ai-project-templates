@@ -1,0 +1,105 @@
+{
+  "contextFiles": [
+    "_working_docs/_project_overview.md",
+    "_working_docs/_project_types.md",
+    "World/_world_reference.md",
+    "Characters/_character_index.md",
+    "Story/overarching_narrative.md"
+  ],
+  "fileTypes": {
+    "md": {
+      "contextPriority": [
+        "_working_docs/_project_overview.md",
+        "World/_world_reference.md",
+        "Characters/_character_index.md"
+      ],
+      "validationRules": [
+        "Must include frontmatter with required fields",
+        "Must follow project's Markdown style guide",
+        "Must link to related documents"
+      ]
+    }
+  },
+  "directoryContext": {
+    "Characters/": {
+      "primaryContext": "Characters/_character_index.md",
+      "template": "Characters/character.template.md",
+      "validateAgainst": "World/_world_reference.md"
+    },
+    "World/": {
+      "primaryContext": "World/_world_reference.md",
+      "validateAgainst": "Story/overarching_narrative.md"
+    },
+    "Story/": {
+      "primaryContext": "Story/overarching_narrative.md",
+      "validateAgainst": [
+        "World/_world_reference.md",
+        "Characters/_character_index.md"
+      ]
+    },
+    "Comics/": {
+      "primaryContext": "Comics/_comics_guide.md",
+      "validateAgainst": [
+        "Story/overarching_narrative.md",
+        "Characters/_character_index.md"
+      ]
+    },
+    "Business/": {
+      "primaryContext": "Business/business_plan.md",
+      "validateAgainst": "_working_docs/_project_overview.md"
+    }
+  },
+  "contentRules": {
+    "characterNames": "Must match entries in Characters/_character_index.md",
+    "worldTerms": "Must match definitions in World/_world_reference.md",
+    "storyEvents": "Must align with Story/overarching_narrative.md"
+  },
+  "searchPriority": {
+    "character": [
+      "Characters/_character_index.md",
+      "Characters/**/*.md"
+    ],
+    "worldBuilding": [
+      "World/_world_reference.md",
+      "World/**/*.md"
+    ],
+    "story": [
+      "Story/overarching_narrative.md",
+      "Story/**/*.md"
+    ]
+  },
+  "relationships": {
+    "character": {
+      "requires": ["World/_world_reference.md"],
+      "affects": ["Story/overarching_narrative.md"]
+    },
+    "world": {
+      "affects": [
+        "Characters/**/*.md",
+        "Story/**/*.md"
+      ]
+    },
+    "story": {
+      "requires": [
+        "Characters/_character_index.md",
+        "World/_world_reference.md"
+      ]
+    }
+  },
+  "validationPaths": {
+    "Characters/**/*.md": ".github/instructions/character.instructions.md",
+    "World/**/*.md": ".github/instructions/world.instructions.md",
+    "Story/**/*.md": ".github/instructions/writing.instructions.md",
+    "Comics/**/*.md": ".github/instructions/comics.instructions.md",
+    "Business/**/*.md": ".github/instructions/business.instructions.md"
+  },
+  "chatModes": {
+    "writer": ".github/chatmodes/writer.chatmode.md",
+    "character": ".github/chatmodes/character.chatmode.md",
+    "story": ".github/chatmodes/story.chatmode.md",
+    "world": ".github/chatmodes/world.chatmode.md",
+    "comic": ".github/chatmodes/comic.chatmode.md",
+    "business": ".github/chatmodes/business.chatmode.md",
+    "image": ".github/chatmodes/image.chatmode.md"
+  }
+}
